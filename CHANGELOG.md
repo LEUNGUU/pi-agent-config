@@ -98,6 +98,8 @@ First request: 19,539 -> 9,756 tokens.
 
 ### Removed
 
+- Hindsight memory extension (`extensions/hindsight-mcp`) and its test.
+  `npm:pi-total-recall` replaces it with local session search and memory.
 - Agent Reach CLI and skill. GitHub research credentials and browser-login
   boundaries moved to `AGENTS.md`; platform routes use existing standalone
   tools. Kept the private data directory and an archived skill backup.
