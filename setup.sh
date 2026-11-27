@@ -6,10 +6,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 mkdir -p "$PI_DIR"
 
-# Symlink config into the repo so live edits and repo stay one file.
-# pi writes settings.json in place (writeFileSync), which follows symlinks,
-# so runtime changes (e.g. /settings, lastChangelogVersion bumps) land in the
-# repo working tree and just need a commit — no more copy drift.
+# Symlink shared config into the repo so live edits and repo stay one file.
 link() {
     local src="$1" dst="$2"
     if [[ -e "$dst" && ! -L "$dst" ]]; then
@@ -20,9 +17,7 @@ link() {
     echo "Linked $(basename "$dst")"
 }
 
-for f in settings.json AGENTS.md; do
-    link "$REPO_DIR/$f" "$PI_DIR/$f"
-done
+link "$REPO_DIR/AGENTS.md" "$PI_DIR/AGENTS.md"
 
 # Otty terminal config (https://otty.app). NOT symlinked: Otty writes its
 # config via temp-file + rename, which replaces a symlink with a regular file,
@@ -61,14 +56,21 @@ for f in "$REPO_DIR/agents/"*.md; do
     link "$f" "$PI_DIR/agents/$(basename "$f")"
 done
 
-# models.json is machine-specific (kiro gateway baseUrl, key placeholders) and
-# this repo is public — never symlink it back into git. Seed once, edit live.
-if [[ ! -f "$PI_DIR/models.json" ]]; then
-    cp "$REPO_DIR/models.json" "$PI_DIR/models.json"
-    echo "Seeded models.json — edit $PI_DIR/models.json (kiro baseUrl, API keys)"
-else
-    echo "models.json exists; left untouched (machine-specific)"
-fi
+# settings.json and models.json are templates: machines differ in models
+# (enabledModels, kiro gateway baseUrl) and this repo is public. Seed once,
+# then each machine edits its own copy; never symlink them back into git.
+for f in settings.json models.json; do
+    if [[ -L "$PI_DIR/$f" ]]; then
+        # Older setups symlinked settings.json; keep its content as a local file.
+        cp "$PI_DIR/$f" "$PI_DIR/$f.tmp" && mv -f "$PI_DIR/$f.tmp" "$PI_DIR/$f"
+        echo "Converted $f from symlink to a local file"
+    elif [[ ! -f "$PI_DIR/$f" ]]; then
+        cp "$REPO_DIR/$f" "$PI_DIR/$f"
+        echo "Seeded $f — edit $PI_DIR/$f for this machine"
+    else
+        echo "$f exists; left untouched (machine-specific)"
+    fi
+done
 
 # Install as pi package for extensions, skills, prompts, and themes
 if command -v pi >/dev/null 2>&1; then
@@ -102,5 +104,6 @@ echo "Done. Config linked into $PI_DIR"
 echo "Remaining manual steps on a new machine:"
 echo "  - ~/.pi/agent/auth.json (credentials are never in this repo)"
 echo "  - ~/.pi/agent/models.json endpoints (kiro gateway baseUrl)"
+echo "  - ~/.pi/agent/settings.json for this machine (enabledModels, defaultProvider)"
 command -v gitleaks >/dev/null 2>&1 \
     || echo "  - install gitleaks (brew install gitleaks): commit-guard blocks the agent's commits without it"

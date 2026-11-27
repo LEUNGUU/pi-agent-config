@@ -20,14 +20,13 @@ cd ~/pi-agent-config
 
 What `setup.sh` does:
 
-- **Symlinks** `settings.json`, `AGENTS.md`, and `agents/*.md` into `~/.pi/agent/`.
-  The repo working tree IS the live config: pi writes settings through the
-  symlink, so runtime changes (`/settings`, changelog bumps) show up as a dirty
-  working tree here — commit them. Pre-existing real files are backed up as
-  `*.bak` before being replaced.
-- **Seeds** `models.json` (copy, once — never symlinked): the live file holds
-  machine-specific endpoints and this repo is public. If `~/.pi/agent/models.json`
-  already exists it is left untouched.
+- **Symlinks** `AGENTS.md` and `agents/*.md` into `~/.pi/agent/`.
+  Pre-existing real files are backed up as `*.bak` before being replaced.
+- **Seeds** `settings.json` and `models.json` (copy, once — never symlinked):
+  machines use different models (`enabledModels`, kiro gateway `baseUrl`) and
+  this repo is public. Existing files are left untouched; an old
+  `settings.json` symlink is turned into a local file with the same content.
+  Shared changes (for example a new package) go into the repo template by hand.
 - Installs the repo as a local pi package (extensions, skills, prompts, themes).
 - Installs [pi-diff-review](https://github.com/badlogic/pi-diff-review) (native
   `/diff-review` window via Glimpse + Monaco), patching its broken `prepare`
@@ -49,7 +48,8 @@ What `setup.sh` does:
    }
    ```
 4. Edit `~/.pi/agent/models.json` — replace the seeded placeholders with this
-   machine's real endpoints and keys (kiro gateway `baseUrl`, API keys).
+   machine's real endpoints and keys (kiro gateway `baseUrl`, API keys), and
+   `~/.pi/agent/settings.json` for this machine's models (`enabledModels`).
 5. Start `pi` anywhere and sanity-check: `/model` lists the custom providers,
    and a `read` of any file renders normally.
 6. Optional: web skills setup below.
@@ -111,7 +111,7 @@ Integration" — see `.gitignore`; our own additions live in
 ├── setup.sh           # Personal config setup script (symlinks + package install)
 ├── AGENTS.md          # Global context/guidelines (symlinked as ~/.pi/agent/AGENTS.md)
 ├── AGENTS.override.md # Repo-local override so guidelines aren't loaded twice here
-├── settings.json      # Pi settings (symlinked; live — commit runtime changes)
+├── settings.json      # Pi settings (seed copy; live file is machine-specific)
 ├── models.json        # Custom model providers (seed copy; live file is machine-specific)
 ├── agents/            # Custom subagents (symlinked)
 ├── extensions/        # Custom extensions

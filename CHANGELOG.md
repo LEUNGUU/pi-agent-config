@@ -44,6 +44,9 @@ First request: 19,539 -> 9,756 tokens.
 
 ### Changed
 
+- `settings.json` is a seed template like `models.json`: `setup.sh` copies it
+  once and each machine keeps its own `~/.pi/agent/settings.json` (machines
+  use different models). An existing symlink becomes a local file.
 - explain-better also bans abbreviations (write "pull request", not "PR") and
   labels such as "item 3" or "option B", and keeps the language the user asked
   for (for example Chinese) until the user explicitly asks to switch. The
