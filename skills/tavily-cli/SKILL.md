@@ -15,7 +15,7 @@ Run `tvly --help` or `tvly <command> --help` for full option details.
 
 ## Prerequisites
 
-Read the [core skill](../tavily-search/SKILL.md) for web routing and bounded search defaults.
+Use this skill only for explicit Tavily requests. See [TinyFish web routing](../tinyfish-web/SKILL.md) for the default, or [Tavily search](../tavily-search/SKILL.md) for Tavily-specific defaults.
 Search and extract can run keyless with rate limits. Other operations require authentication.
 Use the provided `TAVILY_API_KEY` environment variable; never print keys or put them in command arguments.
 If setup is needed, follow [setup](../tavily-search/references/setup.md). Do not run login or init before every command.

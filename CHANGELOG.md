@@ -15,8 +15,9 @@ First request: 19,539 -> 9,756 tokens.
   conversation continues, and are stopped when pi exits.
   `extensions/processes.json` makes the tool codemode-only and blocks shell
   background patterns (`&`, `nohup`, `disown`, `setsid`) in bash calls.
-  `setup.sh` links `extensions/*.json` into `~/.pi/agent/extensions/`, the
-  only place extensions read their settings.
+  `setup.sh` copies extension settings to `~/.pi/agent/extensions/` when
+  missing and converts old links to repo templates into local copies.
+  Existing local settings and backups stay untouched.
 
 - `/xreview <task> [diff scope]` gives one task to Claude Code, Codex, and
   Kiro on Claude Opus 5.5 and on GPT-5.6 Sol, one Otty tab each, through
@@ -54,11 +55,19 @@ First request: 19,539 -> 9,756 tokens.
 
 - `settings.json` is a seed template like `models.json`: `setup.sh` copies it
   once and each machine keeps its own `~/.pi/agent/settings.json` (machines
-  use different models). An existing symlink becomes a local file.
+  use different models). An existing symlink becomes a local file. If the
+  copy fails, setup stops and leaves the old link in place. `AGENTS.override.md`
+  now documents the template and local settings split.
 - explain-better restores three rules that were only in an uncommitted god-gpu
   copy: a mode's risk line goes before the next step, a list of stock AI
   phrases to avoid, and plain sentence habits (no human verbs for things,
   subject next to its verb, no three-noun stacks).
+
+- TinyFish is the default for web search, page reading, and browser work.
+  `AGENTS.md` refers to the loaded skill by name, not an install path. Tavily,
+  Exa, and Brave no longer run as automatic fallbacks. Platform and sign-in
+  rules still apply.
+
 - explain-better also bans abbreviations (write "pull request", not "PR") and
   labels such as "item 3" or "option B", and keeps the language the user asked
   for (for example Chinese) until the user explicitly asks to switch. The
@@ -113,6 +122,8 @@ First request: 19,539 -> 9,756 tokens.
 
 ### Removed
 
+- The dedicated GitHub research credential rule. This setup is for personal
+  development. General secret-handling and browser sign-in rules still apply.
 - Hindsight memory extension (`extensions/hindsight-mcp`) and its test.
   `npm:pi-total-recall` replaces it with local session search and memory.
 - Agent Reach CLI and skill. GitHub research credentials and browser-login

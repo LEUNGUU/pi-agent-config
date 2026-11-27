@@ -1,14 +1,13 @@
 ---
 name: brave-search
 disable-model-invocation: true
-description: "Optional web search and URL extraction via Brave Search API when the user explicitly requests Brave. Ordinary web search uses Tavily with Exa direct API as fallback. No browser needed; use web-access for interactive or login-walled pages."
+description: "Optional web search and page reading when the user explicitly requests Brave. Ordinary web search uses TinyFish."
 ---
 
 # Brave Search
 
 Web search and content extraction using the official Brave Search API. No browser required.
-This is an optional route for explicit Brave requests. It is not automatic fallback to Tavily.
-Read the Tavily core skill for the default Tavily → Exa direct API routing.
+Use Brave only by explicit request, not as an automatic fallback. See [TinyFish web routing](../tinyfish-web/SKILL.md) for the default.
 
 ## Setup
 

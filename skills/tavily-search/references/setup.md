@@ -46,4 +46,4 @@ A new server may require a client reload or restart. On authentication failure, 
 Run `tvly <command> --help` for exact options. Do not run auth checks before every search.
 If authentication fails, `tvly --status --json` can diagnose it; do not display credential values.
 Exit codes: 0 success, 1 setup/update failure, 2 bad input, 3 authentication failure, 4 API/live-test failure.
-For billing, rate limits, and network failures, follow the core skill's Web routing section.
+Report billing, rate-limit, and network errors. Do not switch providers automatically.

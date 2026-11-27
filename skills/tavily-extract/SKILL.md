@@ -1,8 +1,9 @@
 ---
 name: tavily-extract
 description: |
-  Extract clean markdown or text content from specific URLs via the Tavily CLI. Use this skill when the user has one or more URLs and wants their content, says "extract", "grab the content from", "pull the text from", "get the page at", "read this webpage", or needs clean text from web pages. Handles JavaScript-rendered pages, returns LLM-optimized markdown, and supports query-focused chunking for targeted extraction. Can process up to 20 URLs in a single call.
+  Extract clean page content via the Tavily CLI. Use only when the user explicitly asks for Tavily or tvly.
 allowed-tools: Bash(tvly *)
+disable-model-invocation: true
 ---
 
 # tavily extract
@@ -11,7 +12,7 @@ Extract clean markdown or text content from one or more URLs.
 
 ## Before running a web task
 
-Read the [core skill](../tavily-search/SKILL.md) for web routing and its Extract workflow.
+Use [TinyFish](../tinyfish-websearch/SKILL.md) for normal page reading. For an explicit Tavily request, read the [Tavily search skill](../tavily-search/SKILL.md).
 Extract supports keyless mode with rate limits; use the provided `TAVILY_API_KEY` when configured.
 Do not force login before extracting a page or print credential values.
 If setup is needed, follow [setup](../tavily-search/references/setup.md).

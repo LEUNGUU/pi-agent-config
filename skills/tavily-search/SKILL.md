@@ -1,47 +1,15 @@
 ---
 name: tavily-search
 description: |
-  Default web search and webpage toolkit via Tavily. Use for current facts, news, source discovery, reading URLs, finding a page on a site, and collecting pages from a site. Covers search, extract, map, and crawl. Start with fast/basic for simple lookups; use advanced for complex queries or weak results. Follow the Web routing section for platform-specific tools and fallbacks.
+  Tavily search, page extraction, site mapping, crawling, and research. Use only when the user explicitly asks for Tavily or tvly.
 allowed-tools: Bash(tvly *)
+disable-model-invocation: true
 ---
 
 # Tavily web toolkit
 
 Local merge of the [upstream core skill](https://github.com/tavily-ai/skills/tree/main/skills/core/tavily-search).
-Preserves local web routing, bounded usage, and read-only subagents.
-
-## Web routing
-
-Tavily first. On quota/billing (`402`), rate limits, or network failure, tell the user and use Exa direct API.
-If Exa also fails, report it; do not automatically switch credentials, use MCP, or enable another service.
-
-| Task | Use | Fallback |
-|---|---|---|
-| Deep research / report | `tvly research` (`--model mini` for a quick pass) | — |
-| Web search | `tavily-search` | [Exa direct API](references/exa.md), not mcporter |
-| Crawl / map a site | `tvly crawl` / `tvly map` (see `--help`) | — |
-| Read a known URL | `tavily-extract` | `web-access` for login-walled / anti-scraping pages |
-| GitHub repositories / code | Public pages, raw files, API, or `gh`; follow the global GitHub Research rule | Never switch to saved personal credentials |
-| YouTube captions | `youtube-transcript` or installed `yt-dlp` | User-authorized browser; local audio uses `transcribe_file` |
-| Bilibili public content | Installed `bili` CLI; read `bili --help` for exact commands | `web-access` for login-required content |
-| V2EX / RSS | Public API or feed through existing HTTP tools | Public webpage reading |
-| Click, fill, screenshot, logged-in pages | `web-access` (CDP browser) | — |
-
-Use [Exa direct API](references/exa.md) for fallback or an explicit Exa request. It uses `EXA_API_KEY` from the environment.
-Brave remains installed for explicit requests, not automatic fallback. No MCP client is needed for Exa search.
-Read the hidden `youtube-transcript` skill before using it (`~/.pi/agent/skills/youtube-transcript/SKILL.md`).
-For browser or login-required tasks, read `~/.pi/agent/skills/web-access/SKILL.md`.
-Do not install missing tools, read/import cookies, or start sign-in without explicit approval.
-GitHub authentication follows the global GitHub Research rule; no platform manager is required.
-Start pi from the shell with the required environment variables. For page-access failures, escalate (search → extract → browser).
-
-CDP Chrome is on-demand: run `~/.pi/agent/skills/web-access/scripts/check-deps.mjs`; if not connected, start Chrome with the copied profile (Chrome 136+ refuses remote debugging on the default one), then the proxy:
-
-```bash
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-  --remote-debugging-port=9222 --user-data-dir="$HOME/.cdp-chrome-profile" &
-node ~/.pi/agent/skills/web-access/scripts/cdp-proxy.mjs &
-```
+Use this skill only when the user explicitly asks for Tavily. For ordinary web tasks, follow [TinyFish web routing](../tinyfish-web/SKILL.md). Do not switch providers automatically if a Tavily request fails.
 
 ## Choose the operation
 

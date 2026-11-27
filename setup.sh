@@ -19,19 +19,26 @@ link() {
 
 link "$REPO_DIR/AGENTS.md" "$PI_DIR/AGENTS.md"
 
-# Extension settings (e.g. processes.json for pi-processes). Extensions read
-# them only from ~/.pi/agent/extensions/, which the pi package does not fill.
+# Extensions can write their settings; keep the repo templates separate.
 mkdir -p "$PI_DIR/extensions"
-ext_dir="$(cd "$PI_DIR/extensions" && pwd -P)"
+if [[ "$PI_DIR/extensions" -ef "$REPO_DIR/extensions" ]]; then
+    echo "Use a separate $PI_DIR/extensions directory before running setup." >&2
+    exit 1
+fi
 for f in "$REPO_DIR/extensions/"*.json; do
-    [[ -e "$f" ]] || continue
-    # Skip when ~/.pi/agent/extensions is the repo folder itself: linking would
-    # replace the real file with a link to itself.
-    if [[ "$ext_dir" == "$(cd "$REPO_DIR/extensions" && pwd -P)" ]]; then
-        echo "$(basename "$f") already in place (extensions folder is the repo)"
-        continue
+    [[ -f "$f" ]] || continue
+    dst="$PI_DIR/extensions/$(basename "$f")"
+    if [[ -L "$dst" && "$dst" -ef "$f" ]]; then
+        tmp="$(mktemp "$dst.XXXXXX")"
+        if ! cp "$dst" "$tmp" || ! mv -f "$tmp" "$dst"; then
+            rm -f "$tmp"
+            exit 1
+        fi
+        echo "Converted $(basename "$dst") from symlink to a local file"
+    elif [[ ! -e "$dst" && ! -L "$dst" ]]; then
+        cp "$f" "$dst"
+        echo "Seeded $(basename "$dst")"
     fi
-    link "$f" "$PI_DIR/extensions/$(basename "$f")"
 done
 
 # Otty terminal config (https://otty.app). NOT symlinked: Otty writes its
@@ -77,7 +84,8 @@ done
 for f in settings.json models.json; do
     if [[ -L "$PI_DIR/$f" ]]; then
         # Older setups symlinked settings.json; keep its content as a local file.
-        cp "$PI_DIR/$f" "$PI_DIR/$f.tmp" && mv -f "$PI_DIR/$f.tmp" "$PI_DIR/$f"
+        cp "$PI_DIR/$f" "$PI_DIR/$f.tmp"
+        mv -f "$PI_DIR/$f.tmp" "$PI_DIR/$f"
         echo "Converted $f from symlink to a local file"
     elif [[ ! -f "$PI_DIR/$f" ]]; then
         cp "$REPO_DIR/$f" "$PI_DIR/$f"

@@ -1,7 +1,7 @@
-# Exa API fallback
+# Exa search
 
-Tavily remains the default web search. Use Exa direct API when Tavily hits quota, rate limits, or a network failure,
-or when the user explicitly requests Exa. Do not use mcporter for this route unless the user requests MCP.
+Use the Exa API only when the user explicitly requests Exa. Do not use it as a fallback.
+Do not use mcporter for this route unless the user requests MCP.
 
 ## Run
 
@@ -33,7 +33,7 @@ Rejected keys produce an HTTP error; they do not trigger another credential or l
 HTTP 401/402/403 needs credential or account attention; do not change billing, start login, or pay through x402.
 Each authenticated request uses the Exa account's credits. The tested five-result `auto` call reported $0.007;
 check `costDollars` when returned. That figure does not prove whether free or paid credits were consumed.
-Do not use the Agent API or other higher-cost products for a fallback search without a separate request.
+Do not use the Agent API or other higher-cost products without a separate request.
 Never send secrets or private source code as a search query.
 
 API documentation: https://exa.ai/docs/reference/search

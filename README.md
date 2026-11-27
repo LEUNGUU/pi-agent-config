@@ -20,10 +20,12 @@ cd ~/pi-agent-config
 
 What `setup.sh` does:
 
-- **Symlinks** `AGENTS.md` and `agents/*.md` into `~/.pi/agent/`, and
-  `extensions/*.json` (extension settings such as `processes.json`) into
-  `~/.pi/agent/extensions/`, where extensions read them.
+- **Symlinks** `AGENTS.md` and `agents/*.md` into `~/.pi/agent/`.
   Pre-existing real files are backed up as `*.bak` before being replaced.
+- **Seeds** extension settings such as `processes.json` in
+  `~/.pi/agent/extensions/`. Existing local files and backups stay untouched.
+  Old links to repository templates become local copies. If the entire folder
+  points to the repo, make it a separate directory before running setup.
 - **Seeds** `settings.json` and `models.json` (copy, once — never symlinked):
   machines use different models (`enabledModels`, kiro gateway `baseUrl`) and
   this repo is public. Existing files are left untouched; an old
@@ -127,13 +129,11 @@ Integration" — see `.gitignore`; our own additions live in
 
 ## Web Skills Setup
 
-Search/fetch skills need a couple of extra steps:
+[TinyFish](skills/tinyfish-web/SKILL.md) is the default for search, page reading, and web tasks.
 
-- **API keys** (export in your shell, e.g. `~/.env.zsh` sourced by `.zshrc`):
-  - `TAVILY_API_KEY` — default search/extract ([app.tavily.com](https://app.tavily.com), free 1,000/mo)
-  - `BRAVE_API_KEY` — search fallback when Tavily quota is hit
-- **Tavily CLI**: `uv tool install tavily-cli` (provides the `tvly` command)
-- **web-access (browser/CDP)**: on-demand, not persistent. Chrome 136+ refuses
+- **TinyFish**: Use the configured server or TinyFish command line. Load `TINYFISH_API_KEY` from a private credential source before starting Pi.
+- **Optional providers**: Tavily, Exa, and Brave are explicit-use only. Tavily needs the `tvly` command when used from the shell.
+- **web-access (browser/CDP)**: available on demand for explicitly requested local browser access. Chrome 136+ refuses
   remote debugging on the default profile, so use a copied profile:
   ```bash
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
