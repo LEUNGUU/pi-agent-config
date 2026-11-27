@@ -10,6 +10,12 @@ First request: 19,539 -> 9,756 tokens.
 
 ### Added
 
+- `npm:@aliou/pi-processes` (also in the settings template): a `process`
+  tool for dev servers, watchers, and builds that keep running while the
+  conversation continues, and are stopped when pi exits.
+  `extensions/processes.json` makes the tool codemode-only and blocks shell
+  background patterns (`&`, `nohup`, `disown`, `setsid`) in bash calls.
+
 - `/xreview <task> [diff scope]` gives one task to Claude Code, Codex, and
   Kiro on Claude Opus 5.5 and on GPT-5.6 Sol, one Otty tab each, through
   `otty/xreview.mjs`. Every agent gets the same task read-only, plus the diff

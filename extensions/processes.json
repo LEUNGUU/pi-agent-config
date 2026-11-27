@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/@aliou/pi-processes@0.13.9/schema.json",
+  "toolExposure": "codemode",
+  "version": "0.10.6",
+  "interception": {
+    "blockBackgroundCommands": true
+  }
+}
