@@ -19,6 +19,21 @@ link() {
 
 link "$REPO_DIR/AGENTS.md" "$PI_DIR/AGENTS.md"
 
+# Extension settings (e.g. processes.json for pi-processes). Extensions read
+# them only from ~/.pi/agent/extensions/, which the pi package does not fill.
+mkdir -p "$PI_DIR/extensions"
+ext_dir="$(cd "$PI_DIR/extensions" && pwd -P)"
+for f in "$REPO_DIR/extensions/"*.json; do
+    [[ -e "$f" ]] || continue
+    # Skip when ~/.pi/agent/extensions is the repo folder itself: linking would
+    # replace the real file with a link to itself.
+    if [[ "$ext_dir" == "$(cd "$REPO_DIR/extensions" && pwd -P)" ]]; then
+        echo "$(basename "$f") already in place (extensions folder is the repo)"
+        continue
+    fi
+    link "$f" "$PI_DIR/extensions/$(basename "$f")"
+done
+
 # Otty terminal config (https://otty.app). NOT symlinked: Otty writes its
 # config via temp-file + rename, which replaces a symlink with a regular file,
 # and it rewrites the whole file from its GUI state (clobbering repo values

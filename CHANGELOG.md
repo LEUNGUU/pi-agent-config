@@ -15,6 +15,8 @@ First request: 19,539 -> 9,756 tokens.
   conversation continues, and are stopped when pi exits.
   `extensions/processes.json` makes the tool codemode-only and blocks shell
   background patterns (`&`, `nohup`, `disown`, `setsid`) in bash calls.
+  `setup.sh` links `extensions/*.json` into `~/.pi/agent/extensions/`, the
+  only place extensions read their settings.
 
 - `/xreview <task> [diff scope]` gives one task to Claude Code, Codex, and
   Kiro on Claude Opus 5.5 and on GPT-5.6 Sol, one Otty tab each, through

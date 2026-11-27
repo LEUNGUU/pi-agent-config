@@ -20,7 +20,9 @@ cd ~/pi-agent-config
 
 What `setup.sh` does:
 
-- **Symlinks** `AGENTS.md` and `agents/*.md` into `~/.pi/agent/`.
+- **Symlinks** `AGENTS.md` and `agents/*.md` into `~/.pi/agent/`, and
+  `extensions/*.json` (extension settings such as `processes.json`) into
+  `~/.pi/agent/extensions/`, where extensions read them.
   Pre-existing real files are backed up as `*.bak` before being replaced.
 - **Seeds** `settings.json` and `models.json` (copy, once — never symlinked):
   machines use different models (`enabledModels`, kiro gateway `baseUrl`) and
