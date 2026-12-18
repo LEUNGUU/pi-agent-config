@@ -47,9 +47,6 @@ First request: 19,539 -> 9,756 tokens.
   summary settings; leaves Claude and GPT-OSS unchanged. No prompt cost.
   Also strips readable reasoning from GPT assistant history: Bedrock rejects
   `reasoningContent.reasoningText` on replay (encrypted blocks are kept).
-- `pi-handoff` package (`/handoff`: write a handoff doc and continue in a new
-  session). Command only, no tools, so no prompt cost. Unpinned: tracks the
-  author's `main` on `pi update`.
 
 ### Changed
 
@@ -145,9 +142,9 @@ First request: 19,539 -> 9,756 tokens.
   baoyu-imagine, baoyu-article-illustrator, gemini-imagegen, onboarding, otty,
   python-dev-guidelines, shell-script-guidelines, and `~/.agents/skills/agent-reach`
   (outside this repo; a reinstall may undo it).
-- `pi-transcribe` package (Pi Voice: dictation and the `transcribe_file`
-  tool), from the settings template too. On a machine that still has it, run
-  `pi remove https://github.com/earendil-works/pi-transcribe`.
+- `pi-handoff` (`/handoff` command) and `pi-transcribe` (`transcribe_file`
+  tool) packages, from the settings template too. On a machine that still has
+  them, run `pi remove <source>` for each.
 
 ### Fixed
 
