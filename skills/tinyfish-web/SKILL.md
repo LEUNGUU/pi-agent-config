@@ -16,7 +16,7 @@ Use TinyFish for ordinary web work. For public pages and facts, read [tinyfish-w
 Use TinyFish tools first, then the TinyFish command line if available. Report failures; do not switch to Tavily, [Exa](../tavily-search/references/exa.md), or Brave unless the user asks for that provider.
 
 - **GitHub repositories and code:** use public pages, raw files, or the GitHub interface as appropriate.
-- **YouTube captions:** read [youtube-transcript](../youtube-transcript/SKILL.md) or use installed `yt-dlp`. For local recordings, use `transcribe_file`.
+- **YouTube captions:** read [youtube-transcript](../youtube-transcript/SKILL.md) or use installed `yt-dlp`.
 - **Bilibili and feeds:** use the installed `bili` command for public Bilibili data and the public feed for feed requests. Use TinyFish for general page reading.
 - **Sign-in and browser work:** read the matching TinyFish skill below. Use only user-authorized sessions. Do not start sign-in, read or import cookies, or install platform tools without explicit approval.
 

@@ -145,6 +145,9 @@ First request: 19,539 -> 9,756 tokens.
   baoyu-imagine, baoyu-article-illustrator, gemini-imagegen, onboarding, otty,
   python-dev-guidelines, shell-script-guidelines, and `~/.agents/skills/agent-reach`
   (outside this repo; a reinstall may undo it).
+- `pi-transcribe` package (Pi Voice: dictation and the `transcribe_file`
+  tool), from the settings template too. On a machine that still has it, run
+  `pi remove https://github.com/earendil-works/pi-transcribe`.
 
 ### Fixed
 

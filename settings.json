@@ -42,7 +42,6 @@
         "skills/ponytail-audit"
       ]
     },
-    "https://github.com/earendil-works/pi-transcribe",
     "git:github.com/kartikkabadi/pi-handoff",
     "npm:pi-total-recall",
     "npm:@aliou/pi-processes"
