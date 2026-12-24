@@ -25,6 +25,11 @@ First request: 19,539 -> 9,756 tokens.
   Also strips readable reasoning from GPT assistant history: Bedrock rejects
   `reasoningContent.reasoningText` on replay (encrypted blocks are kept).
 
+- Skill `agent-cast`, copied from
+  `https://github.com/KKKKhazix/khazix-skills/tree/main/agent-cast` (MIT): asks
+  other coding agents installed on the machine for a plan, a review, or work.
+  Costs one skill description in the prompt.
+
 ### Changed
 
 - `settings.json` is a seed template like `models.json`: `setup.sh` copies it
