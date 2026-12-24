@@ -1,6 +1,7 @@
 ---
 name: tinyfish-datasets
 description: "Build a table of many entities found on the web with TinyFish Datasets — companies, products, places, people — each row with the same fields. Use when the user asks for a dataset, table, spreadsheet, or list of many items with the same columns, filled from the web. Also use to check, page through, refill, cancel, or delete existing datasets."
+disable-model-invocation: true
 ---
 
 # TinyFish Datasets

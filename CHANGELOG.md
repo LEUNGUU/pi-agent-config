@@ -19,29 +19,6 @@ First request: 19,539 -> 9,756 tokens.
   missing and converts old links to repo templates into local copies.
   Existing local settings and backups stay untouched.
 
-- `/xreview <task> [diff scope]` gives one task to Claude Code, Codex, and
-  Kiro on Claude Opus 5.5 and on GPT-5.6 Sol, one Otty tab each, through
-  `otty/xreview.mjs`. Every agent gets the same task read-only, plus the diff
-  when a scope is given (a scope alone means a bug-focused code review;
-  `--uncommitted` and `--base` include untracked files, minus secret-like or
-  large ones). The main session merges the answers, shows where the agents
-  disagree, and checks each claim. All four run interactively, so the user can
-  keep asking questions in their tabs, and none stops for approval: Claude runs
-  in `dontAsk` mode with only its read and search tools, user settings only (no
-  repository `.claude/` settings or hooks) and no MCP servers; Codex in its
-  read-only sandbox with `-a never`; and Kiro as a read-only `xreview` agent (`~/.kiro/agents/xreview.json`,
-  rewritten each run) with no shell or write tools and no access to home
-  dotfiles. Kiro runs in the run folder, so a reviewed repository's `.kiro/`
-  never loads; a hook there reports Kiro's state to Otty. Run files live in the
-  per-user temp folder and are readable by the user only. Prompt cost only when used.
-
-- `extensions/codex-otty-pid.ts` keeps Codex sessions visible in Otty with
-  toolbox Codex, whose process chain hides the agent from Otty's pane matching.
-  On every session start it adds a copy of each Otty Codex hook that reports the
-  outermost `codex` process, and rebuilds the copies after an Otty update
-  rewrites `~/.codex/hooks.json`. Otty's own entries are never edited. No prompt
-  cost.
-
 - `extensions/bedrock-gpt-summary.ts` requests readable reasoning summaries for
   Bedrock OpenAI GPT models with thinking enabled. Keeps existing effort and
   summary settings; leaves Claude and GPT-OSS unchanged. No prompt cost.
@@ -70,8 +47,7 @@ First request: 19,539 -> 9,756 tokens.
   for (for example Chinese) until the user explicitly asks to switch. The
   hidden per-prompt reminder repeats both. About 90 more system-prompt tokens.
 
-- Reviewer subagent `critic-deepseek` is now `critic` on Bedrock
-  `global.openai.gpt-6.1-terra:high`. DeepSeek is no longer allowed: removed the
+- DeepSeek is no longer allowed: removed the
   `deepseek` provider from `models.json` and `deepseek/*` from `enabledModels`.
 - Web search fallback is Exa direct HTTPS API via the dependency-free
   `tavily-search/scripts/exa-search.mjs` helper (auto mode, five results), not
@@ -92,12 +68,14 @@ First request: 19,539 -> 9,756 tokens.
   `claude-opus-5`). Also enabled on Bedrock: Sonnet 5.5, Opus 4.8, Haiku 5.5,
   Fable 5.1, Fable 5; `models.json` gives each a display name ("internal
   Claude Code, Bedrock"). No guard on Fable in the main session.
-- Subagents: replaced `npm:@tintinweb/pi-subagents` with pi's own example
-  extension, copied to `extensions/subagent/` (tool `subagent`, foreground
-  only: no background, resume or steer). Saves about 2.1k tokens.
-- Subagents are read-only. Only `Explore` (now Bedrock Haiku 5.5, was
-  `kiro/claude-haiku-4.5`) and `critic-deepseek` remain;
-  `/review` runs the one critic and verifies its findings in the main context.
+- Subagents: no `subagent` tool any more (first `npm:@tintinweb/pi-subagents`,
+  then a copy of pi's example extension). `AGENTS.md` gives a `pi -p` command
+  for the one helper left, `Explore` (read-only, Haiku 5.5 through
+  `claude-code`). It starts without skills or `AGENTS.md`, and loads only the
+  `pi-claude-code` extension, which provides the model: about 3.8k input tokens
+  on the first request. That package must be installed
+  (`pi install git:github.com/earendil-works/pi-claude-code`); it is not in
+  the settings template.
 - ADHD rules shortened (7,201 -> 3,799 chars) and written to their own
   `adhd_mode` section; a ~55-token reminder is appended after each user
   message.
@@ -119,6 +97,9 @@ First request: 19,539 -> 9,756 tokens.
 
 ### Removed
 
+- Skills `tavily-cli`, `tavily-extract`, `tavily-search` (with its Exa helper
+  and test), and `web-access`. TinyFish covers web work; Brave stays as the
+  explicit-use alternative.
 - The dedicated GitHub research credential rule. This setup is for personal
   development. General secret-handling and browser sign-in rules still apply.
 - Hindsight memory extension (`extensions/hindsight-mcp`) and its test.
@@ -130,17 +111,24 @@ First request: 19,539 -> 9,756 tokens.
   configuration; both are removed from the scoped model list.
 - kiro models (unused): claude-opus-4.7, claude-opus-5, claude-sonnet-4.6,
   claude-sonnet-5, claude-haiku-4.5, minimax-m2.1, minimax-m2.5, deepseek-3.2.
+- The `critic` agent and the `/review` prompt that ran it.
+- The other prompt templates (`/feedback`, `/self-review`, `/walkthrough`) and
+  `extensions/walkthrough.ts` (`/reading`), which needed `/walkthrough`. The
+  `prompts/` folder is gone.
 - Agents: builder, builder-frontier, critic-agnes, critic-glm, critic-minimax,
   general-purpose, plan; the Prewalk rule in `AGENTS.md`.
-- `extensions/permission-gate.ts` Fable check: it gated the old `Agent` tool;
-  the `subagent` tool takes no model argument, so subagents cannot pick Fable.
+- `extensions/permission-gate.ts`: `rm -r` commands now run without a
+  confirmation prompt. The `otty:awaiting` hook in
+  `extensions/otty-custom-states.ts` went with it; nothing else used it.
 - `npm:@juicesharp/rpiv-ask-user-question` (~1.5k tokens). Re-add the package
   line in `settings.json` to restore.
 - `subagents.json` and `agent-tool-description.md` (pi-subagents config).
 - From the skills list (`disable-model-invocation: true`, still usable via
-  `/skill:name`): brave-search, web-access, youtube-transcript, agnes-media,
+  `/skill:name`): brave-search, youtube-transcript, agnes-media,
   baoyu-imagine, baoyu-article-illustrator, gemini-imagegen, onboarding, otty,
-  python-dev-guidelines, shell-script-guidelines, and `~/.agents/skills/agent-reach`
+  python-dev-guidelines, shell-script-guidelines, tinyfish-automation,
+  tinyfish-authenticated, tinyfish-browser, tinyfish-datasets, tinyfish-monitor
+  (`tinyfish-web` still links to these five), and `~/.agents/skills/agent-reach`
   (outside this repo; a reinstall may undo it).
 - `pi-handoff` (`/handoff` command) and `pi-transcribe` (`transcribe_file`
   tool) packages, from the settings template too. On a machine that still has
@@ -165,15 +153,3 @@ First request: 19,539 -> 9,756 tokens.
   `refs/pull/13/head` still holds the old commits.
 - `extensions/adhd.ts` replaced the whole system prompt, dropping later
   sections (ponytail, mcp_servers).
-- `extensions/subagent/index.ts` (local changes, marked `Local change`):
-  signal-killed children were reported as success; SIGKILL escalation after
-  abort never fired; multibyte characters split across stdout chunks turned
-  into U+FFFD.
-
-### Upgrading pi
-
-`extensions/subagent/` is a copy of pi 1.1.0
-`examples/extensions/subagent/`, so pi updates never overwrite it and never
-bring upstream fixes either. After updating pi, diff it against
-`~/.n/lib/node_modules/@earendil-works/pi-coding-agent/examples/extensions/subagent/`
-and merge, keeping the `Local change` lines.

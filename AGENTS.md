@@ -15,10 +15,14 @@ Use **uv** (`/usr/local/bin/uv`) for Python versions and venvs. Do NOT use syste
 
 ## Web Access
 
-Before any web task, read the "Web routing" section of the loaded `tinyfish-web` skill. Use TinyFish by default. Use Tavily, Exa, or Brave only when the user explicitly requests that provider.
+Before any web task, read the "Web routing" section of the loaded `tinyfish-web` skill. Use TinyFish by default. Use Brave only when the user explicitly requests it.
 
 Do not read or import browser cookies, start sign-in, or install platform tools without explicit approval. Use only user-authorized browser sessions for login-required content.
 
-## Subagents
+## Explore
 
-Read-only, via the `subagent` tool: `Explore` for noisy searches, `critic` for high-stakes review. All writes stay in the main context; verify an agent's key claims before relying on them.
+For light, noisy searches (find files, symbols, where X is used), run a cheap read-only helper with bash. Do not use it for reviews or audits. Give it full paths and the output you want, and verify its key claims. For parallel searches, make several bash calls.
+
+```bash
+pi -p --no-session --no-extensions -e ~/.pi/agent/git/github.com/earendil-works/pi-claude-code --no-skills --no-context-files --model claude-code/claude-haiku-5-5 --tools read,bash,grep,find,ls --append-system-prompt ~/.pi/agent/agents/explore.md "<task>"
+```

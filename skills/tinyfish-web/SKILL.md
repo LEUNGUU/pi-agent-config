@@ -13,7 +13,7 @@ is mostly about not paying for the second when the first would do.
 
 Use TinyFish for ordinary web work. For public pages and facts, read [tinyfish-websearch](../tinyfish-websearch/SKILL.md): search when you need to find a page, or fetch when you know the URL. To collect pages from a site, search within its domain and fetch selected URLs in batches. Use the decision table for research, browser work, and other tasks.
 
-Use TinyFish tools first, then the TinyFish command line if available. Report failures; do not switch to Tavily, [Exa](../tavily-search/references/exa.md), or Brave unless the user asks for that provider.
+Use TinyFish tools first, then the TinyFish command line if available. Report failures; do not switch to Brave unless the user asks for it.
 
 - **GitHub repositories and code:** use public pages, raw files, or the GitHub interface as appropriate.
 - **YouTube captions:** read [youtube-transcript](../youtube-transcript/SKILL.md) or use installed `yt-dlp`.

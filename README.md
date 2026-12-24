@@ -8,7 +8,7 @@ Personal configuration and pi package for [pi-coding-agent](https://github.com/b
 pi install git:git@github.com:LEUNGUU/pi-agent-config
 ```
 
-This loads extensions, skills, prompts, and themes automatically.
+This loads extensions, skills, and themes automatically.
 
 ## Full Personal Setup
 
@@ -31,7 +31,7 @@ What `setup.sh` does:
   this repo is public. Existing files are left untouched; an old
   `settings.json` symlink is turned into a local file with the same content.
   Shared changes (for example a new package) go into the repo template by hand.
-- Installs the repo as a local pi package (extensions, skills, prompts, themes).
+- Installs the repo as a local pi package (extensions, skills, themes).
 - Installs [pi-diff-review](https://github.com/badlogic/pi-diff-review) (native
   `/diff-review` window via Glimpse + Monaco), patching its broken `prepare`
   script so the install completes.
@@ -117,27 +117,16 @@ Integration" — see `.gitignore`; our own additions live in
 ├── AGENTS.override.md # Repo-local override so guidelines aren't loaded twice here
 ├── settings.json      # Pi settings (seed copy; live file is machine-specific)
 ├── models.json        # Custom model providers (seed copy; live file is machine-specific)
-├── agents/            # Custom subagents (symlinked)
+├── agents/            # Explore helper prompt (symlinked)
 ├── extensions/        # Custom extensions
 ├── otty/              # Otty terminal config (config.toml copied to ~/.config/otty/)
-├── prompts/           # Prompt templates
 ├── themes/            # Custom themes
 └── skills/            # Skills
 ```
-
-> `skills/web-access/UPGRADING.md` documents how to sync that skill from upstream.
 
 ## Web Skills Setup
 
 [TinyFish](skills/tinyfish-web/SKILL.md) is the default for search, page reading, and web tasks.
 
 - **TinyFish**: Use the configured server or TinyFish command line. Load `TINYFISH_API_KEY` from a private credential source before starting Pi.
-- **Optional providers**: Tavily, Exa, and Brave are explicit-use only. Tavily needs the `tvly` command when used from the shell.
-- **web-access (browser/CDP)**: available on demand for explicitly requested local browser access. Chrome 136+ refuses
-  remote debugging on the default profile, so use a copied profile:
-  ```bash
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
-    --remote-debugging-port=9222 --user-data-dir="$HOME/.cdp-chrome-profile" &
-  node skills/web-access/scripts/cdp-proxy.mjs &
-  ```
-  See `skills/web-access/UPGRADING.md` for details.
+- **Optional provider**: Brave is explicit-use only.

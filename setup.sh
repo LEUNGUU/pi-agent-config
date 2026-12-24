@@ -72,7 +72,7 @@ if [[ -d "$HOME/.config" ]]; then
     fi
 fi
 
-# Subagents (discovered from ~/.pi/agent/agents/, not via packages)
+# Helper prompts (AGENTS.md passes them to `pi -p`)
 mkdir -p "$PI_DIR/agents"
 for f in "$REPO_DIR/agents/"*.md; do
     link "$f" "$PI_DIR/agents/$(basename "$f")"
@@ -95,7 +95,7 @@ for f in settings.json models.json; do
     fi
 done
 
-# Install as pi package for extensions, skills, prompts, and themes
+# Install as pi package for extensions, skills, and themes
 if command -v pi >/dev/null 2>&1; then
     pi install "$REPO_DIR"
     echo "Installed as pi package"

@@ -1,7 +1,7 @@
 # pi-agent-config (repo-local override)
 
 `setup.sh` symlinks `AGENTS.md` and `agents/*.md` into `~/.pi/agent/` and
-installs this repo as a Pi package (extensions, skills, prompts, themes).
+installs this repo as a Pi package (extensions, skills, themes).
 
 This file exists because the global AGENTS.md is a symlink to `./AGENTS.md` —
 without an override, working inside this repo would load the same guidelines
@@ -15,7 +15,5 @@ Repo-specific rules:
   or keys; the repo is public.
 - Extensions are loaded at pi startup; changes here need a new session to
   take effect. Syntax-check with `bun build --no-bundle <file>`.
-- `extensions/walkthrough.ts` (`/reading`) depends on `prompts/walkthrough.md`
-  via `expandPromptTemplates` — keep the two in sync if renaming either.
 - Record changes that affect behavior or prompt size in `CHANGELOG.md` under
   `[Unreleased]`, in the same commit.

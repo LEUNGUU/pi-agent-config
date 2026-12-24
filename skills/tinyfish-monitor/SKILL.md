@@ -1,6 +1,7 @@
 ---
 name: tinyfish-monitor
 description: "Watch a web page or a web topic over time with TinyFish Monitors. Use when the user wants to track, watch, or be alerted about changes — a price drop, a restock, new listings, content updates on a URL, or new pages and news on a topic — rather than check it once. Also use to list, check, update, pause, resume, run now, or cancel existing monitors."
+disable-model-invocation: true
 ---
 
 # TinyFish Monitors

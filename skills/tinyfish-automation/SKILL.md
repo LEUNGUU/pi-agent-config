@@ -1,6 +1,7 @@
 ---
 name: tinyfish-automation
 description: "Goal-driven browser automation with TinyFish. Use when a task needs a real browser to act on a site — clicking, filling and submitting forms, navigating multi-step flows, working through pagination, or extracting data that only appears after interaction."
+disable-model-invocation: true
 ---
 
 # TinyFish Web Automation
