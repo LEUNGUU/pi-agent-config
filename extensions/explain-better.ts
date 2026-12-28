@@ -20,8 +20,8 @@ Write every reply in about 80% ASD-STE100 (Simplified Technical English), in Chi
 Language: once the user asks for a language (for example Chinese), use it in
 every reply, even when the user writes in another one, until the user
 explicitly asks to switch.
-When text alone is not enough, offer a Mermaid diagram or an HTML page
-(see ~/.pi/agent/skills/explain-better/SKILL.md).
+When text alone is not enough, offer a Mermaid diagram (the terminal renders
+it) or one self-contained HTML page.
 "normal mode" turns this off for the session.
 </explain_better>`;
 

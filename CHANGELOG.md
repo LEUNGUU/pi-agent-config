@@ -40,6 +40,11 @@ First request: 19,539 -> 9,756 tokens.
   use different models). An existing symlink becomes a local file. If the
   copy fails, setup stops and leaves the old link in place. `AGENTS.override.md`
   now documents the template and local settings split.
+- Skill `tinyfish-websearch` now matches upstream exactly (`pi/skills/` in
+  `https://github.com/tinyfish-io/tinyfish-web-agent-integrations`, commit
+  b83f2f2, newer than npm 0.3.1). Adds rate-limit rules and sends many-entity
+  tables to datasets. Deep research now uses `run_deep_research_async`, the name
+  the server exposes; `tinyfish-web` has the same rename.
 - explain-better restores three rules that were only in an uncommitted god-gpu
   copy: a mode's risk line goes before the next step, a list of stock AI
   phrases to avoid, and plain sentence habits (no human verbs for things,
@@ -105,6 +110,11 @@ First request: 19,539 -> 9,756 tokens.
 
 ### Removed
 
+- Skills `git-commit`, `git-commit-push-pr`, `git-clean-gone-branches`, and
+  `pi-skill-developer`. The model already handles routine git work, and Pi's own
+  `docs/skills.md` covers skill authoring.
+- Skill `explain-better`. The model can already draw diagrams and write HTML
+  pages. `extensions/explain-better.ts` stays and no longer points to the skill.
 - Skills `tavily-cli`, `tavily-extract`, `tavily-search` (with its Exa helper
   and test), and `web-access`. TinyFish covers web work; Brave stays as the
   explicit-use alternative.
