@@ -45,12 +45,12 @@ for (const existing of ['missing', 'local file', 'old link', 'linked folder']) t
 	const localFile = join(localDir, 'processes.json');
 	const template = '{"toolExposure":"codemode"}';
 	try {
-		for (const path of [bin, join(repo, 'agents'), join(repo, 'extensions'), agent]) {
+		for (const path of [bin, join(repo, 'extensions'), agent]) {
 			mkdirSync(path, { recursive: true });
 		}
 		copyFileSync(script, join(repo, 'setup.sh'));
 		for (const [path, content] of [
-			['settings.json', '{}'], ['AGENTS.md', 'Test rules'], ['agents/test.md', 'Test agent'],
+			['settings.json', '{}'], ['AGENTS.md', 'Test rules'],
 			['models.json', '{}'], ['extensions/processes.json', template],
 		]) writeFileSync(join(repo, path), content);
 		if (existing === 'linked folder') {
@@ -105,13 +105,13 @@ for (const [name, processes, running, psExit] of [
 	const config = join(home, '.config/otty/config.toml');
 	const theme = join(home, '.config/otty/themes/test.ottytheme');
 	try {
-		for (const path of [bin, join(repo, 'agents'), join(repo, 'otty/themes'), join(home, '.config/otty/themes')]) {
+		for (const path of [bin, join(repo, 'otty/themes'), join(home, '.config/otty/themes')]) {
 			mkdirSync(path, { recursive: true });
 		}
 		copyFileSync(script, join(repo, 'setup.sh'));
 		for (const [path, content] of [
 			['settings.json', '{}'], ['AGENTS.md', 'Test rules'],
-			['agents/test.md', 'Test agent'], ['models.json', '{}'],
+			['models.json', '{}'],
 			['otty/config.toml', 'theme = "repo"\n'],
 			['otty/themes/test.ottytheme', 'repo theme'],
 		]) writeFileSync(join(repo, path), content);

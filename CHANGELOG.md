@@ -82,13 +82,7 @@ First request: 19,539 -> 9,756 tokens.
   Fable 5.1, Fable 5; `models.json` gives each a display name ("internal
   Claude Code, Bedrock"). No guard on Fable in the main session.
 - Subagents: no `subagent` tool any more (first `npm:@tintinweb/pi-subagents`,
-  then a copy of pi's example extension). `AGENTS.md` gives a `pi -p` command
-  for the one helper left, `Explore` (read-only, Haiku 5.5 through
-  `claude-code`). It starts without skills or `AGENTS.md`, and loads only the
-  `pi-claude-code` extension, which provides the model: about 3.8k input tokens
-  on the first request. That package must be installed
-  (`pi install git:github.com/earendil-works/pi-claude-code`); it is not in
-  the settings template.
+  then a copy of pi's example extension).
 - ADHD rules shortened (7,201 -> 3,799 chars) and written to their own
   `adhd_mode` section; a ~55-token reminder is appended after each user
   message.
@@ -110,6 +104,10 @@ First request: 19,539 -> 9,756 tokens.
 
 ### Removed
 
+- The Explore section in `AGENTS.md`. Its `pi -p` command needed the
+  `pi-claude-code` package, which is not installed. Simple searches use bash.
+  Its prompt `agents/explore.md` and the `agents/` step in `setup.sh` are gone
+  too. On other machines, delete the dead link `~/.pi/agent/agents/explore.md`.
 - Skills `git-commit`, `git-commit-push-pr`, `git-clean-gone-branches`, and
   `pi-skill-developer`. The model already handles routine git work, and Pi's own
   `docs/skills.md` covers skill authoring.

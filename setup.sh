@@ -72,12 +72,6 @@ if [[ -d "$HOME/.config" ]]; then
     fi
 fi
 
-# Helper prompts (AGENTS.md passes them to `pi -p`)
-mkdir -p "$PI_DIR/agents"
-for f in "$REPO_DIR/agents/"*.md; do
-    link "$f" "$PI_DIR/agents/$(basename "$f")"
-done
-
 # Pi Roam reads its own folder, not ~/.pi/agent. Keep this after the Otty block, which runs only if ~/.config exists.
 ROAM_DIR="$HOME/.config/pi"
 mkdir -p "$ROAM_DIR"

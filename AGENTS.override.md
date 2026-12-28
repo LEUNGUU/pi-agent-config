@@ -1,8 +1,8 @@
 # pi-agent-config (repo-local override)
 
-`setup.sh` symlinks `AGENTS.md` and `agents/*.md` into `~/.pi/agent/` and
-installs this repo as a Pi package (extensions, skills, themes). It also
-symlinks `AGENTS.md` and `skills/` into `~/.config/pi/` for Pi Roam.
+`setup.sh` symlinks `AGENTS.md` into `~/.pi/agent/` and installs this repo as a
+Pi package (extensions, skills, themes). It also symlinks `AGENTS.md` and
+`skills/` into `~/.config/pi/` for Pi Roam.
 
 This file exists because the global AGENTS.md is a symlink to `./AGENTS.md` —
 without an override, working inside this repo would load the same guidelines

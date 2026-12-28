@@ -20,8 +20,8 @@ cd ~/pi-agent-config
 
 What `setup.sh` does:
 
-- **Symlinks** `AGENTS.md` and `agents/*.md` into `~/.pi/agent/`.
-  Pre-existing real files are backed up as `*.bak` before being replaced.
+- **Symlinks** `AGENTS.md` into `~/.pi/agent/`.
+  A pre-existing real file is backed up as `*.bak` before being replaced.
 - **Symlinks** `AGENTS.md` and `skills/` into `~/.config/pi/` for Pi Roam, which
   does not read `~/.pi/agent/`.
 - **Seeds** extension settings such as `processes.json` in
@@ -119,7 +119,6 @@ Integration" — see `.gitignore`; our own additions live in
 ├── AGENTS.override.md # Repo-local override so guidelines aren't loaded twice here
 ├── settings.json      # Pi settings (seed copy; live file is machine-specific)
 ├── models.json        # Custom model providers (seed copy; live file is machine-specific)
-├── agents/            # Explore helper prompt (symlinked)
 ├── extensions/        # Custom extensions
 ├── otty/              # Otty terminal config (config.toml copied to ~/.config/otty/)
 ├── themes/            # Custom themes
