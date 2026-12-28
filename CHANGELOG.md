@@ -96,8 +96,9 @@ First request: 19,539 -> 9,756 tokens.
   results are trimmed to type, date and text (~20.4k -> ~1.1k per recall).
 - `AGENTS.md` Web Access routing moved to the "Web routing" section of
   `skills/tavily-search/SKILL.md` (-570 tokens).
-- Compaction summarizer chain: Bedrock Haiku 5.5, then `kiro/glm-5` (was
-  `kiro/claude-sonnet-5.5`, then `kiro/glm-5`); summaries are always written
+- Compaction summarizer chain: Bedrock Haiku 5.5, then Bedrock GPT-6 Luna (was
+  `kiro/claude-sonnet-5.5`, then `kiro/glm-5`, which is no longer configured);
+  summaries are always written
   in English (a mixed-language summary pulled replies off the user's language).
 - ponytail package loads only `ponytail-review` and `ponytail-audit` skills.
 - `AGENTS.md` cut to five short sections (Conversation, Git & Secrets,

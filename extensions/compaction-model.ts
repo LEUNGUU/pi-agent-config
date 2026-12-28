@@ -14,14 +14,13 @@ import { compact } from "@earendil-works/pi-coding-agent";
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 /**
- * Tried in order. Haiku 5.5 on Bedrock first: cheap, 1M context, no Kiro
- * gateway. kiro/glm-5 stays as a second family because Kiro's upstream content
- * filter refuses whole conversations per model family (`[content filter: CYBER]`
- * on sessions about secret scanning or exploit code); without a second candidate
- * the only fallback is the session's own model, usually the expensive one
- * compaction exists to avoid.
+ * Tried in order. Haiku 5.5 on Bedrock first: cheap, 1M context. GPT-6 Luna is
+ * the second model family, at the same price: a content filter can refuse a whole
+ * conversation for one family (sessions about secret scanning or exploit code).
+ * Without a second candidate the only fallback is the session's own model, usually
+ * the expensive one compaction exists to avoid.
  */
-const DEFAULT_SUMMARIZERS = ["amazon-bedrock/global.anthropic.claude-haiku-5-5", "kiro/glm-5"];
+const DEFAULT_SUMMARIZERS = ["amazon-bedrock/global.anthropic.claude-haiku-5-5", "amazon-bedrock/global.openai.gpt-6-luna"];
 
 export default function (pi: ExtensionAPI) {
 	pi.on("session_before_compact", async (event, ctx) => {
