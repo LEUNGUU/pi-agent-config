@@ -9,17 +9,6 @@ TinyFish covers reading the web and acting on it. Reading with search and fetch 
 metered, and so are deep research runs. Picking correctly
 is mostly about not paying for the second when the first would do.
 
-## Web routing
-
-Use TinyFish for ordinary web work. For public pages and facts, read [tinyfish-websearch](../tinyfish-websearch/SKILL.md): search when you need to find a page, or fetch when you know the URL. To collect pages from a site, search within its domain and fetch selected URLs in batches. Use the decision table for research, browser work, and other tasks.
-
-Use TinyFish tools first, then the TinyFish command line if available. Report failures; do not switch to Brave unless the user asks for it.
-
-- **GitHub repositories and code:** use public pages, raw files, or the GitHub interface as appropriate.
-- **YouTube captions:** read [youtube-transcript](../youtube-transcript/SKILL.md) or use installed `yt-dlp`.
-- **Bilibili and feeds:** use the installed `bili` command for public Bilibili data and the public feed for feed requests. Use TinyFish for general page reading.
-- **Sign-in and browser work:** read the matching TinyFish skill below. Use only user-authorized sessions. Do not start sign-in, read or import cookies, or install platform tools without explicit approval.
-
 ## Decision table
 
 | The task needs to... | Tool | Cost | Depth |

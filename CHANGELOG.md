@@ -104,6 +104,9 @@ First request: 19,539 -> 9,756 tokens.
 
 ### Removed
 
+- The "Web routing" section in `tinyfish-web`. `AGENTS.md` now names the skill to
+  use directly, so a plain search no longer loads `tinyfish-web` first (about
+  12 KB). The GitHub, YouTube, Bilibili, and feed rules are gone.
 - The Explore section in `AGENTS.md`. Its `pi -p` command needed the
   `pi-claude-code` package, which is not installed. Simple searches use bash.
   Its prompt `agents/explore.md` and the `agents/` step in `setup.sh` are gone
