@@ -78,6 +78,12 @@ for f in "$REPO_DIR/agents/"*.md; do
     link "$f" "$PI_DIR/agents/$(basename "$f")"
 done
 
+# Pi Roam reads its own folder, not ~/.pi/agent. Keep this after the Otty block, which runs only if ~/.config exists.
+ROAM_DIR="$HOME/.config/pi"
+mkdir -p "$ROAM_DIR"
+link "$REPO_DIR/AGENTS.md" "$ROAM_DIR/AGENTS.md"
+link "$REPO_DIR/skills" "$ROAM_DIR/skills"
+
 # settings.json and models.json are templates: machines differ in models
 # (enabledModels, kiro gateway baseUrl) and this repo is public. Seed once,
 # then each machine edits its own copy; never symlink them back into git.

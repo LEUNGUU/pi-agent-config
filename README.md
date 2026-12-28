@@ -22,6 +22,8 @@ What `setup.sh` does:
 
 - **Symlinks** `AGENTS.md` and `agents/*.md` into `~/.pi/agent/`.
   Pre-existing real files are backed up as `*.bak` before being replaced.
+- **Symlinks** `AGENTS.md` and `skills/` into `~/.config/pi/` for Pi Roam, which
+  does not read `~/.pi/agent/`.
 - **Seeds** extension settings such as `processes.json` in
   `~/.pi/agent/extensions/`. Existing local files and backups stay untouched.
   Old links to repository templates become local copies. If the entire folder

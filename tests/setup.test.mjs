@@ -77,6 +77,9 @@ for (const existing of ['missing', 'local file', 'old link', 'linked folder']) t
 			return;
 		}
 		assert.equal(result.status, 0, result.stderr);
+		for (const name of ['AGENTS.md', 'skills']) {
+			assert.equal(readlinkSync(join(home, '.config/pi', name)), join(repo, name));
+		}
 		assert.equal(lstatSync(localFile).isSymbolicLink(), false);
 		assert.equal(readFileSync(localFile, 'utf8'), existing === 'local file' ? '{"toolExposure":"direct"}' : template);
 		if (existing !== 'missing') assert.equal(readFileSync(localFile + '.bak', 'utf8'), 'previous backup');

@@ -10,6 +10,9 @@ First request: 19,539 -> 9,756 tokens.
 
 ### Added
 
+- `setup.sh` links `AGENTS.md` and `skills/` into `~/.config/pi/`, so Pi Roam
+  uses the same guidelines and skills. No prompt cost in command-line pi.
+
 - `npm:@aliou/pi-processes` (also in the settings template): a `process`
   tool for dev servers, watchers, and builds that keep running while the
   conversation continues, and are stopped when pi exits.
