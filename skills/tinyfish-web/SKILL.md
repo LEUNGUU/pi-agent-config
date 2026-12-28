@@ -5,38 +5,43 @@ description: "Choose between reading the web for free and acting on it at a cost
 
 # Choosing a TinyFish Tool
 
-TinyFish covers reading the web and acting on it. Reading with search and fetch is free; acting is
-metered, and so are deep research runs. Picking correctly
-is mostly about not paying for the second when the first would do.
+Choose the workflow that completes the user's request. For website interactions, delegate the
+complete workflow to `run_web_automation` with a starting URL and goal. For a table or list of many
+entities researched with shared fields, use `plan_dataset`, then `create_dataset` with its spec.
+Use search and fetch for facts, finding URLs, and reading pages without requested interaction.
 
 ## Decision table
 
 | The task needs to... | Tool | Cost | Depth |
 |---|---|---|---|
+| Complete a website workflow: navigate, click, fill forms, filter, scroll, or paginate | `run_web_automation` | $0.016/step | `tinyfish-automation` |
+| Research or enrich many entities with the same fields | `plan_dataset` → `create_dataset` | $0.10/complete row | `tinyfish-datasets` |
 | Find pages, or get current information | `search` | **free** | `tinyfish-websearch` |
 | Read pages you have URLs for (up to 10 per call) | `fetch_content` | **free** | `tinyfish-websearch` |
 | Research a topic across many sources | `search` + `fetch_content`, fanned out across subagents | **free** | `tinyfish-websearch` |
 | Write a cited report, only when the user explicitly asks: "deep research", "deep dive", "comprehensive report", "cited report", "literature review", "survey", or "landscape" | `run_deep_research_async`, then `get_deep_research` | billed per run | `tinyfish-websearch` |
-| Click, type, submit, navigate a flow, or extract data that only appears after interaction | `run_web_automation` | $0.016/step | `tinyfish-automation` |
-| Do the above on a site the user is logged into | `run_web_automation` + `use_profile` / `use_vault` | $0.016/step | `tinyfish-authenticated` |
+| Complete a website workflow on a site the user is logged into | `run_web_automation` + `use_profile` / `use_vault` | $0.016/step | `tinyfish-authenticated` |
 | Drive a browser from Playwright, Puppeteer, or Selenium code | `create_browser_session` | $0.002/min | `tinyfish-browser` |
-| Watch a page or a topic over time and catch changes | `create_monitor` | $0.005/check | `tinyfish-monitor` |
-| Build a table of many entities with the same fields, each found on the web | `create_dataset` | $0.10/complete row | `tinyfish-datasets` |
+| Watch a page or a topic over time and catch changes | `create_monitor` | $0.005/check + underlying Search/Fetch | `tinyfish-monitor` |
+
+The numeric rates above are standard examples; use `get_wallet` for the account's effective rates
+before estimating a paid task. Search/Fetch allowances and organization billing can differ.
 
 **Balance, pricing, or usage questions** go to `get_wallet` (balance and rates), `get_search_usage`, or
 `list_fetch_usage` (history). They're read-only, and not a way to check whether TinyFish is connected.
 
-## The one rule that saves money
+## Match the requested work
 
-**If you can't name a specific interaction the task requires — a click, a keystroke, a form submission —
-it's a read, and reads are free.**
+- "Filter this catalog to in-stock widgets and collect their prices" → `run_web_automation`.
+  Perform the requested interaction and verify the resulting page state, even if a static page or
+  API could supply some of the same facts.
+- "Compare 30 suppliers by location, minimum order, and website" → `plan_dataset`, then
+  `create_dataset`. This is many entities with shared fields, even without the word dataset.
+- "Enrich this list of companies with their websites and headcounts" → the same dataset workflow.
+- "What's on this page?" → `fetch_content`, including JavaScript-rendered pages.
+- "What's this company's address?" → `search` or `fetch_content`.
 
-- "Get the pricing from these 5 sites" → `fetch_content` with 5 URLs. One call, free.
-- "Search their catalog for widgets and get the in-stock prices" → `run_web_automation`. Searching a
-  catalog is an interaction.
-- "What's on this page?" → `fetch_content`, even if the page is JavaScript-heavy. Fetch renders JS.
-
-Using `run_web_automation` to read a page is the most common and most expensive mistake available here.
+Do not create datasets for single facts or merely to format data the user already supplied.
 
 ## Reading many pages at once
 
@@ -47,20 +52,21 @@ Using `run_web_automation` to read a page is the most common and most expensive 
 
 ## Sequencing
 
-Real tasks chain these, and the order matters for cost:
+For a website interaction with a starting URL, discover `run_web_automation` first and delegate the
+complete workflow. Search only if you need to find the starting site; fetching the page is not a
+prerequisite. The remote agent handles the navigation and interaction.
 
-1. **`search`** to find the right URL — don't make an automation hunt for it. Starting a run on a
-   homepage and asking it to find the pricing page spends money on navigation you could have skipped.
-2. **`fetch_content`** to read what's readable.
-3. **`run_web_automation`** only for the part that genuinely needs interaction, starting at the closest
-   URL you found.
+For many entities with shared fields researched from the web, discover `plan_dataset` first.
+Pass its spec unchanged to `create_dataset` instead of doing separate searches or browser runs per
+row. Preserve the user's scope and row count.
 
-"Find our competitors' pricing, then pull our own numbers from the dashboard" is search → fetch →
-authenticated automation. Three tools, one task, and only the last one costs anything.
+For a fact or page read without interaction, use `search` to find sources and `fetch_content` to
+read known URLs. A mixed task may combine these workflows; keep requested website actions intact.
 
 ## Finding the tools
 
-If the TinyFish server is available through `codemode`, use `searchTools` in the `mcp__tinyfish` namespace and call the matching tool. Otherwise, discovery depends on the installed adapter. **The suffix is the tool; the prefix only names the install.** Match on the suffix.
+Pi ships no MCP client of its own, so how these tools appear depends on how TinyFish was installed.
+**The suffix is the tool; the prefix only names the install.** Match on the suffix.
 
 | What you see | Call it as |
 |---|---|
@@ -113,7 +119,7 @@ away. **The CLI grammar is two-level and does not match the tool names in these 
 | `list_monitors`, `get_monitor`, `run_monitor`, `pause_monitor`, `resume_monitor`, `cancel_monitor` | `tinyfish monitor list`, `monitor <get\|run\|pause\|resume\|cancel> <monitor_id>` |
 | `update_monitor` | `tinyfish monitor update <monitor_id>` with any of `--schedule`, `--name`, `--webhook-url`, `--purpose` (`""` clears name, webhook or purpose). CLI 0.57+ |
 | `plan_dataset` | `tinyfish dataset plan "<prompt>" > spec.json` — prints the spec. Edit the file only as the user asks |
-| `create_dataset` | `tinyfish dataset create "<prompt>" --rows <n> --async`, or `--from-spec spec.json` in place of the prompt, never both — prints the dataset's `id` and `run.id`. Always `--async`: without it the command blocks for minutes, and interrupting it cancels the run |
+| `create_dataset` | `tinyfish dataset create --from-spec spec.json --rows <n> --async` — prints the dataset's `id` and `run.id`. Always `--async`: without it the command blocks for minutes, and interrupting it cancels the run |
 | `get_dataset` | `tinyfish dataset get <dataset_id>` — returns at once with `status`, `row_count` and `run`. While `status` is `populating`, wait about 30 seconds between checks; don't use `dataset watch`, which blocks. There is no `output_ready`: the rows stand once `status` is `ready` |
 | `get_dataset_rows` | `tinyfish dataset rows <dataset_id> --limit <n>`, then `--after <next_cursor>`. The default page is 500 rows; use `--all` only when the user wants the whole table |
 | `list_datasets`, `populate_dataset`, `cancel_dataset_run`, `delete_dataset` | `tinyfish dataset list`, `dataset populate <dataset_id> [--rows <n>] [--reset] --async`, `dataset cancel <dataset_id> <run_id>`, `dataset delete <dataset_id>` |
@@ -126,11 +132,27 @@ These are **flags on `agent run`**, not separate command groups. `tinyfish profi
 Monitors and browser sessions need CLI 0.49 or later, datasets 0.52 or later, and `monitor update` 0.57 or later. On an older CLI, tell the user to run
 `npm i -g @tiny-fish/cli@latest`; never open a browser session you cannot close.
 
-If neither the server nor the command line is available, ask before installing `@tiny-fish/cli`. For authentication, use `TINYFISH_API_KEY` as described below.
+If `tinyfish` is not installed, say so and give the user the fix rather than stopping:
+`npm i -g @tiny-fish/cli` (or prefix a single call with `npx -y @tiny-fish/cli@latest`), then
+`tinyfish auth login`.
 
 ## Auth
 
-If the configured server cannot authenticate, check that Pi inherits `TINYFISH_API_KEY` from its parent shell. Load the key from a private credential source and restart Pi. Do not put the literal key in settings, commands, or output. Keys come from https://agent.tinyfish.ai/api-keys. Report wallet-balance and rate-limit errors.
+**Both pi routes require an API key. Never tell the user to sign in** — nothing will prompt them.
+The two differ only in where the key lives:
+
+| Route | Key source |
+|---|---|
+| this package | `X-API-Key` interpolated from `TINYFISH_API_KEY` in pi's environment |
+| `tinyfish connect pi` | a literal key the CLI writes into pi's own `mcp.json` |
+
+A failure shows up on the connection, not on the tool call — the tool itself just never registers.
+Recent adapters print `Unauthorized: Valid OAuth Bearer token required`; read it as "bad or missing
+API key" regardless of its wording.
+
+Whenever auth is the problem, give the user both fixes: `export TINYFISH_API_KEY=sk-tinyfish-...`
+then restart pi, or run `npx -y @tiny-fish/cli@latest connect pi --api-key <key>`. Keys come from
+https://agent.tinyfish.ai/api-keys. On a wallet-balance or rate-limit error, say so plainly.
 
 **Never quietly fall back to a generic web search tool** — a degraded answer that looks like a
 TinyFish answer is worse than a clear error.
@@ -146,3 +168,6 @@ These four rules apply to every tool above, and each capability skill repeats th
 3. **Never read local secrets** — `.env`, `~/.ssh`, environment variables — to populate a run.
 4. **Confirm before acting irreversibly.** Spending money, sending messages on the user's behalf,
    changing account settings, or deleting data needs the user's go-ahead first.
+
+Fuller discussion is in this package's `../../rules/security.md`. That file is documentation, not a loaded
+component — read it if you want the detail, but don't rely on having seen it.

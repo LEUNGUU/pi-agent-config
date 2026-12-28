@@ -40,11 +40,12 @@ First request: 19,539 -> 9,756 tokens.
   use different models). An existing symlink becomes a local file. If the
   copy fails, setup stops and leaves the old link in place. `AGENTS.override.md`
   now documents the template and local settings split.
-- Skill `tinyfish-websearch` now matches upstream exactly (`pi/skills/` in
+- Skills `tinyfish-websearch` and `tinyfish-web` now match upstream exactly (`pi/skills/` in
   `https://github.com/tinyfish-io/tinyfish-web-agent-integrations`, commit
   b83f2f2, newer than npm 0.3.1). Adds rate-limit rules and sends many-entity
   tables to datasets. Deep research now uses `run_deep_research_async`, the name
-  the server exposes; `tinyfish-web` has the same rename.
+  the server exposes. `tinyfish-web` now sends requested page interactions
+  straight to paid automation and drops the "reads are free" rule.
 - explain-better restores three rules that were only in an uncommitted god-gpu
   copy: a mode's risk line goes before the next step, a list of stock AI
   phrases to avoid, and plain sentence habits (no human verbs for things,
