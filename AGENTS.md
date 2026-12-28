@@ -15,6 +15,6 @@ Use **uv** (`/usr/local/bin/uv`) for Python versions and venvs. Do NOT use syste
 
 ## Web Access
 
-Use TinyFish by default: `tinyfish-websearch` for search and page reading, `tinyfish-web` when the task needs interaction, sign-in, or a paid tool. Use Brave only when the user explicitly requests it.
+Use TinyFish by default: `tinyfish-websearch` for search and page reading, `tinyfish-web` when the task needs interaction, sign-in, or a paid tool. Ask before using any paid TinyFish tool, and give the estimated cost. Use Brave only when the user explicitly requests it.
 
 Do not read or import browser cookies, start sign-in, or install platform tools without explicit approval. Use only user-authorized browser sessions for login-required content.

@@ -45,7 +45,11 @@ First request: 19,539 -> 9,756 tokens.
   b83f2f2, newer than npm 0.3.1). Adds rate-limit rules and sends many-entity
   tables to datasets. Deep research now uses `run_deep_research_async`, the name
   the server exposes. `tinyfish-web` now sends requested page interactions
-  straight to paid automation and drops the "reads are free" rule.
+  straight to paid automation and drops the "reads are free" rule, so
+  `AGENTS.md` now requires asking, with a cost estimate, before any paid tool.
+- The five hidden TinyFish skills (authenticated, automation, browser, datasets,
+  monitor) match the same upstream commit, plus `disable-model-invocation: true`.
+  Profile sign-in now uses the setup page, which saves the session itself.
 - explain-better restores three rules that were only in an uncommitted god-gpu
   copy: a mode's risk line goes before the next step, a list of stock AI
   phrases to avoid, and plain sentence habits (no human verbs for things,
