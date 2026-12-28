@@ -110,6 +110,9 @@ First request: 19,539 -> 9,756 tokens.
 
 ### Removed
 
+- Otty support: the `otty/` config and theme, the `otty` skill, and the Otty step
+  in `setup.sh` with its tests. Rex is the terminal now. `setup.sh` no longer
+  touches `~/.config/otty/`; delete that folder by hand if you uninstall Otty.
 - `extensions/otty-custom-states.ts` (extra Otty status reports), the disabled
   `extensions/adhd.ts.off` with its `adhd.md`, and `critic-evals/`, which scored
   critic agents that no longer exist. No prompt cost change.

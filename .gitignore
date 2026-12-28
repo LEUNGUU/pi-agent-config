@@ -6,11 +6,6 @@ sessions/
 cache/
 WORKLOG.md
 
-# Otty-managed: Otty overwrites this with its stock template on every
-# "Install Pi Integration" (extensions/ is symlinked into ~/.pi/agent, so it
-# writes straight into this repo).
-extensions/otty-integration.ts
-
 # Node modules in skills
 **/node_modules/
 

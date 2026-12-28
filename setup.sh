@@ -41,38 +41,7 @@ for f in "$REPO_DIR/extensions/"*.json; do
     fi
 done
 
-# Otty terminal config (https://otty.app). NOT symlinked: Otty writes its
-# config via temp-file + rename, which replaces a symlink with a regular file,
-# and it rewrites the whole file from its GUI state (clobbering repo values
-# such as background/selection colours). So push the repo copy instead, and
-# only while Otty is closed — a running Otty overwrites it on quit.
-# Fonts and stock themes are not managed here (install fonts separately).
-if [[ -d "$HOME/.config" ]]; then
-    mkdir -p "$HOME/.config/otty"
-    otty_dst="$HOME/.config/otty/config.toml"
-    # pgrep misses the GUI process on macOS; stop if ps cannot list processes.
-    running_processes="$(ps -ax -o comm=)"
-    if grep -E '(^|/)[Oo]tty$' <<< "$running_processes" >/dev/null; then
-        echo "Warning: Otty is running — skipped config.toml (quit Otty, then re-run)"
-    else
-        if [[ -e "$otty_dst" ]] && ! cmp -s "$REPO_DIR/otty/config.toml" "$otty_dst"; then
-            cp -L "$otty_dst" "$otty_dst.bak" 2>/dev/null || true
-            echo "Backed up $otty_dst -> $otty_dst.bak"
-        fi
-        rm -f "$otty_dst"
-        cp "$REPO_DIR/otty/config.toml" "$otty_dst"
-        echo "Copied config.toml"
-        # Custom themes: config.toml's `theme = "paper-card"` resolves to a user
-        # theme file, so it must be installed or Otty silently falls back.
-        if [[ -d "$REPO_DIR/otty/themes" ]]; then
-            mkdir -p "$HOME/.config/otty/themes"
-            cp "$REPO_DIR/otty/themes/"*.ottytheme "$HOME/.config/otty/themes/"
-            echo "Copied Otty themes"
-        fi
-    fi
-fi
-
-# Pi Roam reads its own folder, not ~/.pi/agent. Keep this after the Otty block, which runs only if ~/.config exists.
+# Pi Roam reads its own folder, not ~/.pi/agent.
 ROAM_DIR="$HOME/.config/pi"
 mkdir -p "$ROAM_DIR"
 link "$REPO_DIR/AGENTS.md" "$ROAM_DIR/AGENTS.md"
