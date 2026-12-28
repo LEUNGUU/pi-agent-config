@@ -1,7 +1,10 @@
-// explain-better: per-turn plain-language output rules (replaces adhd.ts).
-// Same two-layer, cache-safe design as adhd.ts: a fixed system-prompt section
-// plus a short hidden reminder after each user prompt. See adhd.ts.off for the
-// reasoning. Default ON. /explain toggles; "normal mode" turns it off.
+// explain-better: per-turn plain-language output rules.
+// Two layers, both cache-safe: a fixed system-prompt section, plus a short
+// hidden reminder after each user prompt, so the rules stay near the latest turn.
+// Set the section; never return { systemPrompt }, which replaces the whole prompt
+// and drops other extensions' sections. Do not inject through the `context`
+// event: the text changes the history each turn and breaks the prompt cache.
+// Default ON. /explain toggles; "normal mode" turns it off.
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 
 const BLOCK = `<explain_better>

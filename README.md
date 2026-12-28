@@ -107,8 +107,7 @@ backgrounds set to the paper colour.
 
 Not managed here: Otty's stock themes/fonts directories, and
 `extensions/otty-integration.ts` (Otty overwrites it on every "Install Pi
-Integration" — see `.gitignore`; our own additions live in
-`extensions/otty-custom-states.ts`).
+Integration" — see `.gitignore`).
 
 ## Structure
 

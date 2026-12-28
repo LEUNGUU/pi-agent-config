@@ -109,6 +109,9 @@ First request: 19,539 -> 9,756 tokens.
 
 ### Removed
 
+- `extensions/otty-custom-states.ts` (extra Otty status reports), the disabled
+  `extensions/adhd.ts.off` with its `adhd.md`, and `critic-evals/`, which scored
+  critic agents that no longer exist. No prompt cost change.
 - The "Web routing" section in `tinyfish-web`. `AGENTS.md` now names the skill to
   use directly, so a plain search no longer loads `tinyfish-web` first (about
   12 KB). The GitHub, YouTube, Bilibili, and feed rules are gone.
