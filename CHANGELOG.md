@@ -167,6 +167,13 @@ First request: 19,539 -> 9,756 tokens.
 
 ### Fixed
 
+- `commit-guard` missed secrets in files added by the same command
+  (`git add . && git commit`): it scanned before the add ran. It now repeats
+  the add on a copy of the index and scans that. It also scans
+  `git commit <paths>`, and blocks commits it can't read (inside `sh -c`, a
+  repo path with variables). The code is shared with the Pi Roam plugin
+  (`lib/commit-guard/`). No prompt cost.
+
 - Hindsight capture saves once per user run, at `agent_settled`, instead of at
   each `agent_end`. Retries no longer split a turn into a bare question and a
   bare answer, follow-ups queued during a run keep their own answers, and
