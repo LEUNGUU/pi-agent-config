@@ -74,6 +74,43 @@ What `setup.sh` does:
 └── skills/            # Skills
 ```
 
+## Models That Differ per Machine
+
+After `git pull`, start a new pi session. A machine that uses only Bedrock needs
+no other change. Needs pi 0.86.0 or newer.
+
+### Conversation summaries (`extensions/compaction-model.ts`)
+
+Pi summarizes a long conversation to free context. This extension picks the
+model for that. By default it tries Haiku 5.5 on Bedrock, then GPT-6 Luna on
+Bedrock, then the session's own model.
+
+To use other models on one machine, set `PI_COMPACTION_MODEL` in that machine's
+shell profile (for example `~/.zshenv`), not in this repo. Separate models with
+commas; pi tries them in order:
+
+```bash
+export PI_COMPACTION_MODEL="claude-code/claude-haiku-5-5,amazon-bedrock/global.openai.gpt-6-luna"
+```
+
+The variable replaces the default list. Open a new terminal and restart pi;
+`/reload` does not read new environment variables. `claude-code` models need
+`pi install git:github.com/earendil-works/pi-claude-code`.
+
+### GPT through the Codex command line (`extensions/codex.ts`)
+
+Optional. Without the `codex` command, the extension adds no models and shows no
+error. To use it:
+
+1. Install the `codex` command and sign in with it. Pi never sees the credentials.
+2. Run `pi --list-models codex` to see the models.
+3. If `enabledModels` is set in `~/.pi/agent/settings.json`, add `"codex/*"`.
+4. Pick a model with `/model`.
+
+To turn it off where `codex` is installed, add `"!extensions/codex.ts"` after
+`"extensions/*.ts"` in this package's `extensions` list in
+`~/.pi/agent/settings.json`.
+
 ## Web Skills Setup
 
 [TinyFish](skills/tinyfish-web/SKILL.md) is the default for search, page reading, and web tasks.

@@ -28,6 +28,14 @@ First request: 19,539 -> 9,756 tokens.
   Also strips readable reasoning from GPT assistant history: Bedrock rejects
   `reasoningContent.reasoningText` on replay (encrypted blocks are kept).
 
+- `extensions/codex.ts`: provider `codex` sends GPT requests through the
+  installed `codex` CLI (`codex app-server`), so pi never sees Codex's
+  credentials. pi keeps the history and runs all tools; Codex's own tools,
+  MCP servers and instructions are off. Each new Codex thread misses the prompt
+  cache, so anything that rewrites history costs a full cache write. pi-memory's
+  default injection does this on every user message. Optional: without the
+  `codex` command it adds no models. Setup is in `README.md`. No prompt cost.
+
 - Skill `agent-cast`, copied from
   `https://github.com/KKKKhazix/khazix-skills/tree/main/agent-cast` (MIT): asks
   other coding agents installed on the machine for a plan, a review, or work.
@@ -166,6 +174,11 @@ First request: 19,539 -> 9,756 tokens.
   them, run `pi remove <source>` for each.
 
 ### Fixed
+
+- `compaction-model` can now use models from extension providers through
+  `PI_COMPACTION_MODEL`; before, only pi's built-in APIs worked. The default
+  models are unchanged. Needs pi 0.86.0 or newer. Setup is in `README.md`.
+  No prompt cost.
 
 - `commit-guard` missed secrets in files added by the same command
   (`git add . && git commit`): it scanned before the add ran. It now repeats

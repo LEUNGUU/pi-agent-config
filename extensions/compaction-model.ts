@@ -53,7 +53,8 @@ export default function (pi: ExtensionAPI) {
 					[event.customInstructions, "Write the entire summary in English."].filter(Boolean).join("\n\n"),
 					event.signal,
 					pi.getThinkingLevel(),
-					undefined, // streamFn: default
+					// The default stream function knows only pi's built-in APIs, not extension providers.
+					(m, context, options) => ctx.modelRegistry.streamSimple(m, context, options),
 				);
 				return { compaction: result };
 			} catch (error) {
